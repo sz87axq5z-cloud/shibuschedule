@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>片付けスケジュール入力</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>片付けスケジュール入力</h1>
+      <p class="subtitle">スケジュール名と日付・時間をまとめて登録できます</p>
+    </header>
+
+    <form id="schedule-form" novalidate>
+      <input type="hidden" id="user_id" name="user_id" />
+
+      <section class="card">
+        <label for="title" class="label">スケジュール名<span class="req">必須</span></label>
+        <input id="title" name="title" type="text" class="input" placeholder="例）秋の片付け計画" required maxlength="80" />
+      </section>
+
+      <section class="card">
+        <div class="section-head">
+          <h2>日付・時間スロット</h2>
+          <button type="button" id="add-slot" class="btn btn-secondary" aria-label="行を追加">＋ 行追加</button>
+        </div>
+        <p class="help">最初は3枠あります。必要に応じて行を追加・削除してください。</p>
+        <div id="slots" class="slots" aria-live="polite"></div>
+      </section>
+
+      <section class="card">
+        <label for="note" class="label">メモ（任意）</label>
+        <textarea id="note" name="note" class="textarea" rows="4" placeholder="補足事項やリマインドなど"></textarea>
+      </section>
+
+      <div id="form-error" class="form-error" role="alert" aria-live="assertive" hidden></div>
+
+      <div class="actions">
+        <button type="submit" id="submit" class="btn btn-primary">送信する</button>
+      </div>
+    </form>
+
+    <footer class="footer">© 2025 片付けサポート</footer>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
